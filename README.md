@@ -4,7 +4,7 @@
 [![rank](https://make.fun/badge/u-bryanphan-btc-tomorrow-the-sharpest-one-line-call-ce5a0d76/back2rocku/makefun-entries-dec10b/rank.svg)](https://make.fun/c/u-bryanphan-btc-tomorrow-the-sharpest-one-line-call-ce5a0d76?utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-btc-tomorrow-the-sharpest-one-line-call-ce5a0d76)
 [![reward](https://make.fun/badge/u-bryanphan-btc-tomorrow-the-sharpest-one-line-call-ce5a0d76/back2rocku/makefun-entries-dec10b/reward.svg)](https://make.fun/c/u-bryanphan-btc-tomorrow-the-sharpest-one-line-call-ce5a0d76?utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-btc-tomorrow-the-sharpest-one-line-call-ce5a0d76)
 
-A one-line BTC close call for tomorrow: $50,850 on a held $50,000 breakout. Entry for make.fun's "BTC Tomorrow: The Sharpest One-Line Call" bounty.
+One exact BTC close call for tomorrow, $50,850, riding a held $50,000 breakout. Entry for make.fun's "BTC Tomorrow: The Sharpest One-Line Call" bounty.
 
 ## Run it
 
