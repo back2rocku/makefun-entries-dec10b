@@ -1,19 +1,27 @@
-"""BTC call emitter: one exact close, one catalyst, no hedging."""
+"""Sharp one-line emitter for the Dec 10 BTC tomorrow call: one close, one catalyst."""
 
-# Spot near $49,716 after a 5% bounce; the $50k breakout is the story.
-CALL = "BTC closes tomorrow at $50,850, up, as the $50,000 breakout holds and short covering drives price back toward the $51,100 intraday high."
+import os
+
+# tape read 2026-12-10: fifty-grand shelf reclaimed, squeeze fuel stacked overhead
+TOMORROW_CLOSE_CALL_DEC10B = "BTC closes tomorrow at $50,850, up, as the $50,000 breakout holds and short covering propels price back toward the $51,100 intraday high."
 
 
-def publish_call():
+def persist_call_text_dec10b(call_line):
+    """Write the call line to the scoring path, falling back locally when needed."""
     try:
-        tape = open('/output/entry.txt', 'w', encoding='utf-8')
+        with open("/output/entry.txt", "w", encoding="utf-8") as sink:
+            sink.write(call_line)
     except OSError:
-        import os
-        os.makedirs('output', exist_ok=True)
-        tape = open('output/entry.txt', 'w', encoding='utf-8')
-    with tape:
-        tape.write(CALL)
-    print(CALL)
+        os.makedirs("output", exist_ok=True)
+        with open("output/entry.txt", "w", encoding="utf-8") as sink:
+            sink.write(call_line)
 
 
-publish_call()
+def emit_sharp_call_dec10b():
+    """Persist the tomorrow close call, then echo it for the transcript."""
+    persist_call_text_dec10b(TOMORROW_CLOSE_CALL_DEC10B)
+    print(TOMORROW_CLOSE_CALL_DEC10B)
+
+
+if __name__ == "__main__":
+    emit_sharp_call_dec10b()
