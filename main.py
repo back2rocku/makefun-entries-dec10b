@@ -1,27 +1,37 @@
-"""Sharp one-line emitter for the Dec 10 BTC tomorrow call: one close, one catalyst."""
+"""Donut Duel entry: golden yeast rings under a vanilla glaze cap."""
 
-import os
+# A compact, beginner-clear fry-day formula for twelve pillowy rings.
 
-# tape read 2026-12-10: fifty-grand shelf reclaimed, squeeze fuel stacked overhead
-TOMORROW_CLOSE_CALL_DEC10B = "BTC closes tomorrow at $50,850, up, as the $50,000 breakout holds and short covering propels price back toward the $51,100 intraday high."
+glaze_drizzle_card = (
+    "Golden Yeast Donuts (makes 12). Dough: 500g bread flour, 250ml warm milk (40°C), "
+    "7g instant yeast, 50g sugar, 5g fine salt, 1 egg, 60g soft butter. "
+    "1) Whisk milk, yeast, sugar; rest 5 min until foamy. "
+    "2) Add flour, salt, egg; knead 8 min, then knead in butter 2 min more until smooth and elastic. "
+    "3) Cover, rise 60 min until doubled. "
+    "4) Roll 1.5cm thick, cut 8cm rounds with 3cm holes; rise 30 min until puffy. "
+    "5) Fry in 175°C oil 60-90 sec per side until deep golden; press lightly - it should spring back, not stay dented; drain on rack 2 min. "
+    "Glaze: whisk 200g icing sugar, 3-4 tbsp milk, 1 tsp vanilla; dip warm donuts, set 10 min."
+)
 
 
-def persist_call_text_dec10b(call_line):
-    """Write the call line to the scoring path, falling back locally when needed."""
+def serve_ring_batch() -> str:
+    """Return the duel-ready recipe text for the output file."""
+    return glaze_drizzle_card
+
+
+def main() -> None:
+    recipe_payload = serve_ring_batch()
     try:
         with open("/output/entry.txt", "w", encoding="utf-8") as sink:
-            sink.write(call_line)
+            sink.write(recipe_payload)
     except OSError:
+        import os
+
         os.makedirs("output", exist_ok=True)
         with open("output/entry.txt", "w", encoding="utf-8") as sink:
-            sink.write(call_line)
-
-
-def emit_sharp_call_dec10b():
-    """Persist the tomorrow close call, then echo it for the transcript."""
-    persist_call_text_dec10b(TOMORROW_CLOSE_CALL_DEC10B)
-    print(TOMORROW_CLOSE_CALL_DEC10B)
+            sink.write(recipe_payload)
+    print(recipe_payload)
 
 
 if __name__ == "__main__":
-    emit_sharp_call_dec10b()
+    main()
